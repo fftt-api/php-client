@@ -42,6 +42,7 @@ enum Diplome: string
     case ANIMATEUR_PING_SANTE_BIEN_ETRE_MODULE_A = 'EPS';
     case MONITEUR_PING_SANTE_SUR_ORDONNANCE_MODULE_B = 'MPS';
     case ANIMATEUR_PING_PARKINSON = 'APP';
+    case ANIMATEUR_PING_SANTE = 'APS';
 
     /** Autres diplômes */
     case AGENT_DEVELOPPEMENT = 'AD';

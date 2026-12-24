@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace FFTTApi\Util;
 
-use Carbon\Carbon;
 use BackedEnum;
+use Carbon\Carbon;
 
 final readonly class ValueTransformer
 {
@@ -43,6 +43,24 @@ final readonly class ValueTransformer
     public static function nullOrEnum(mixed $value, string $enum): ?BackedEnum
     {
         return self::notEmpty($value) ? $enum::from($value) : null;
+    }
+
+    /**
+     * @template T of BackedEnum
+     * @param class-string<T> $enum
+     * @return T[]
+     */
+    public static function multipleEnumItems(mixed $value, string $enum, string $separator = ','): array
+    {
+        if (!self::notEmpty($value)) {
+            return [];
+        }
+
+        if (str_contains($value, $separator)) {
+            return array_map(fn (string $item) => $enum::from(mb_trim($item)), explode($separator, $value));
+        }
+
+        return [$enum::from($value)];
     }
 
     public static function exists(mixed $value): bool

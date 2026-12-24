@@ -58,7 +58,8 @@ final readonly class DetailJoueur implements CanSerialize
 
     private ?Diplome $plusHautGradeJugeArbitre;
 
-    private ?Diplome $plusHautGradeTechnique;
+    /** @var array<Diplome> */
+    private array $plusHautsGradesTechniques;
 
     public static function fromArray(array $data): self
     {
@@ -85,7 +86,7 @@ final readonly class DetailJoueur implements CanSerialize
         $model->nationalite = Nationalite::from($data['natio']);
         $model->plusHautGradeArbitre = ValueTransformer::nullOrEnum($data['arb'], Diplome::class);
         $model->plusHautGradeJugeArbitre = ValueTransformer::nullOrEnum($data['ja'], Diplome::class);
-        $model->plusHautGradeTechnique = ValueTransformer::nullOrEnum($data['tech'], Diplome::class);
+        $model->plusHautsGradesTechniques = ValueTransformer::multipleEnumItems($data['tech'], Diplome::class);
 
         return $model;
     }
@@ -195,8 +196,9 @@ final readonly class DetailJoueur implements CanSerialize
         return $this->plusHautGradeJugeArbitre;
     }
 
-    public function plusHautGradeTechnique(): ?Diplome
+    /** @return array<Diplome> */
+    public function plusHautsGradesTechniques(): array
     {
-        return $this->plusHautGradeTechnique;
+        return $this->plusHautsGradesTechniques;
     }
 }
